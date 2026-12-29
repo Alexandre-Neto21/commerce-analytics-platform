@@ -6,7 +6,7 @@ An end-to-end analytics engineering portfolio project for a fictional e-commerce
 Build a reliable analytics platform to understand sales, customers, products, payments, and returns. The initial analytics product focuses on a documented **Net Revenue** metric.
 
 ## Planned architecture
-- PostgreSQL: operational source
+- PostgreSQL: three independent operational source databases (e-commerce, CRM, and ERP)
 - Docker: local development infrastructure
 - Airbyte: ingestion and replication
 - Snowflake: analytical warehouse
@@ -14,18 +14,31 @@ Build a reliable analytics platform to understand sales, customers, products, pa
 - dbt Core: transformations, tests, and documentation
 - Power BI: analytics consumption
 
-See [Architecture Overview](docs/architecture/architecture-overview.md).
+See the [Architecture Overview](docs/architecture/architecture-overview.md). Airbyte owns ingestion, Airflow orchestrates workflows, and dbt owns analytical transformations.
+
+## Architecture diagram
+
+![Commerce Analytics Platform architecture](docs/architecture/diagrams/architecture-overview.drawio.svg)
+
+The [diagrams.net SVG](docs/architecture/diagrams/architecture-overview.drawio.svg) includes editable diagram data.
+
+## Project documentation
+- [Business context and problems](docs/project/business-context-and-problems.md)
+- [Functional and non-functional requirements](docs/project/requirements.md)
+- [Definition of Ready and Definition of Done](docs/project/delivery-criteria.md)
+- [Net Revenue contract](docs/project/metrics/net-revenue-contract.md) and [worked examples](docs/project/metrics/net-revenue-examples.md)
+- [Architecture Decision Records](docs/architecture/decisions/README.md)
 
 ## Repository structure
 - `docs/`: project, business, architecture, data, and operational documentation
 - `infrastructure/`: local infrastructure and infrastructure-as-code
 - `ingestion/`: ingestion assets
 - `orchestration/`: Airflow DAGs
-- `transformations/`: dbt project
+- `dbt/`: dbt project
 - `analytics/`: BI assets and product documentation
 
 ## Status
-Initial setup and business discovery. Local setup instructions will be added as infrastructure is implemented.
+Business and architecture foundation documentation is in progress, including initial ADRs and the Net Revenue contract. The platform components are planned and are not yet implemented; local setup instructions will be completed as infrastructure is built.
 
 ## Principles
 1. Document business definitions before encoding them.
