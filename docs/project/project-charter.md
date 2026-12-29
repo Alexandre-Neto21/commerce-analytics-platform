@@ -4,7 +4,7 @@
 Build a realistic end-to-end analytics platform for a fictional e-commerce business. This is a hands-on learning environment and public engineering portfolio.
 
 ## Business problem
-CommerceCo needs consistent, reliable, documented data to analyze sales performance, customer behavior, product performance, payments, and returns.
+CommerceCo needs consistent, reliable, documented data to analyze sales performance, customer behavior, product performance, payments, and returns. See [Business Context and Problems](business-context-and-problems.md) for the fictional operating context and problem statement.
 
 ## Initial outcome
 Deliver a trusted sales analytics data product centered on Net Revenue, with traceable transformations, automated quality checks, and a Power BI consumption layer.

@@ -25,3 +25,5 @@ Work is managed in Jira through epics, stories, and sprint goals.
 | Consumption | Power BI product and portfolio demonstration |
 
 Sprint-level scope and acceptance criteria are maintained in Jira. Update this document when scope changes.
+
+Use the repository's [Definition of Ready and Definition of Done](delivery-criteria.md) when preparing and closing Jira tasks. Keep each task's acceptance criteria specific to its outcome.

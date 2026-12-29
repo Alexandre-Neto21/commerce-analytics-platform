@@ -1,15 +1,21 @@
 # Architecture Overview
 
+![Commerce Analytics Platform architecture](diagrams/architecture-overview.drawio.svg)
+
+The [editable diagrams.net source](diagrams/architecture-overview.drawio.svg) shows the three independent operational databases, data flow, component boundaries, and orchestration. Solid arrows represent data flow; dashed arrows represent orchestration.
+
 ```mermaid
 flowchart LR
-    A[PostgreSQL source] --> B[Airbyte ingestion]
-    B --> C[Snowflake landing]
-    C --> D[dbt staging]
-    D --> E[dbt intermediate]
-    E --> F[dbt marts]
-    F --> G[Power BI]
-    H[Airflow orchestration] -. triggers and monitors .-> B
-    H -. runs and monitors .-> D
+    A[PostgreSQL E-commerce] --> B[Airbyte ingestion]
+    C[PostgreSQL CRM] --> B
+    D[PostgreSQL ERP] --> B
+    B --> E[Snowflake landing]
+    E --> F[dbt staging]
+    F --> G[dbt intermediate]
+    G --> H[dbt marts]
+    H --> I[Power BI]
+    J[Airflow orchestration] -. triggers and monitors .-> B
+    J -. runs and monitors .-> F
 ```
 
 ## Component responsibilities
