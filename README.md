@@ -23,6 +23,7 @@ See the [Architecture Overview](docs/architecture/architecture-overview.md). Air
 The [diagrams.net SVG](docs/architecture/diagrams/architecture-overview.drawio.svg) includes editable diagram data.
 
 ## Project documentation
+- [Getting started](docs/getting-started.md)
 - [Business context and problems](docs/project/business-context-and-problems.md)
 - [Functional and non-functional requirements](docs/project/requirements.md)
 - [Definition of Ready and Definition of Done](docs/project/delivery-criteria.md)
