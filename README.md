@@ -29,17 +29,19 @@ The [diagrams.net SVG](docs/architecture/diagrams/architecture-overview.drawio.s
 - [Definition of Ready and Definition of Done](docs/project/delivery-criteria.md)
 - [Net Revenue contract](docs/project/metrics/net-revenue-contract.md) and [worked examples](docs/project/metrics/net-revenue-examples.md)
 - [Architecture Decision Records](docs/architecture/decisions/README.md)
+- [Operational source model](docs/architecture/source-systems.md)
 
 ## Repository structure
 - `docs/`: project, business, architecture, data, and operational documentation
 - `infrastructure/`: local infrastructure and infrastructure-as-code
+- `data_generator/`: synthetic operational source data
 - `ingestion/`: ingestion assets
 - `orchestration/`: Airflow DAGs
 - `dbt/`: dbt project
 - `analytics/`: BI assets and product documentation
 
 ## Status
-Business and architecture foundation documentation is in progress, including initial ADRs and the Net Revenue contract. The platform components are planned and are not yet implemented; local setup instructions will be completed as infrastructure is built.
+The business and architecture foundation is documented, and the local PostgreSQL source environment, reproducible seed, and e-commerce lifecycle simulation are implemented. Airbyte, Snowflake setup, Airflow, dbt, and Power BI remain planned; local setup instructions are updated as each component becomes runnable.
 
 ## Principles
 1. Document business definitions before encoding them.

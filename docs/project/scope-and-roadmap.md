@@ -26,4 +26,6 @@ Work is managed in Jira through epics, stories, and sprint goals.
 
 Sprint-level scope and acceptance criteria are maintained in Jira. Update this document when scope changes.
 
+The local source platform stage now has a documented operational model, a Docker Compose PostgreSQL service for three source databases, a reproducible historical load, and an e-commerce simulation that inserts new orders and advances eligible order/payment/refund states. New CRM/ERP activity, Airbyte ingestion, and the remaining platform stages are still future work.
+
 Use the repository's [Definition of Ready and Definition of Done](delivery-criteria.md) when preparing and closing Jira tasks. Keep each task's acceptance criteria specific to its outcome.

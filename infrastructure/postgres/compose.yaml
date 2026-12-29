@@ -1,0 +1,33 @@
+# One local PostgreSQL process hosts three independent operational databases.
+# This keeps setup small without merging e-commerce, CRM, and ERP ownership.
+name: commerce-analytics-platform
+
+services:
+  postgres:
+    # Pin a major/minor image tag so a clean clone uses the same PostgreSQL line.
+    image: postgres:18.7
+    environment:
+      # The superuser is only for first-run initialization; application work uses
+      # the least-privilege roles created by the init scripts.
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      GENERATOR_PASSWORD: ${GENERATOR_PASSWORD:?set GENERATOR_PASSWORD in .env}
+      AIRBYTE_READER_PASSWORD: ${AIRBYTE_READER_PASSWORD:?set AIRBYTE_READER_PASSWORD in .env}
+    ports:
+      # Bind only to this machine; do not expose synthetic source databases to LAN.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Keep data across container recreation. PostgreSQL 18 stores its cluster here.
+      - postgres_data:/var/lib/postgresql
+      # The official image runs these scripts in filename order on an empty volume only.
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # TCP readiness avoids reporting healthy while first-run init scripts are still running.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+volumes:
+  postgres_data:
