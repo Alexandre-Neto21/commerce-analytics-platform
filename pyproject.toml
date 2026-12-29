@@ -1,0 +1,14 @@
+[project]
+# This repo uses uv to manage the generator environment, not to publish a Python package.
+name = "commerce-analytics-platform"
+version = "0.1.0"
+description = "Synthetic operational sources for a commerce analytics portfolio project"
+requires-python = ">=3.10"
+dependencies = [
+    "Faker==40.83.0",
+    "psycopg[binary]==3.3.11",
+]
+
+[tool.uv]
+# Keep the source importable from the repository root without building a wheel.
+package = false

@@ -1,5 +1,6 @@
 # Infrastructure
 
-This directory will contain local infrastructure configuration and infrastructure-as-code.
+This directory contains local infrastructure configuration and infrastructure-as-code.
 
-Planned: Docker Compose for PostgreSQL and Airflow, plus supporting configuration. Airbyte local deployment is expected to use `abctl`; it is not simply another service in the same Compose stack.
+- `postgres/`: implemented Docker Compose service and initialization scripts for the three local operational source databases.
+- Airflow Compose and other supporting infrastructure remain planned. Airbyte local deployment is expected to use `abctl`; it is not simply another service in the same Compose stack.
